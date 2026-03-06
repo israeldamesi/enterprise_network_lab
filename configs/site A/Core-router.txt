@@ -1,0 +1,55 @@
+ip dhcp excluded-address 192.168.1.1
+ip dhcp excluded-address 192.168.1.65
+ip dhcp excluded-address 192.168.1.129
+!
+ip dhcp pool vlan10
+ network 192.168.1.0 255.255.255.192
+ default-router 192.168.1.1
+!
+ip dhcp pool vlan20
+ network 192.168.1.64 255.255.255.192
+ default-router 192.168.1.65
+!
+ip dhcp pool vlan30
+ network 192.168.1.128 255.255.255.192
+ default-router 192.168.1.129
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ ip address 192.168.1.194 255.255.255.252
+ ip ospf 1 area 0
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/1
+ ip address 192.168.1.197 255.255.255.252
+ ip ospf 1 area 0
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/2
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/3
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+router ospf 1
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+!

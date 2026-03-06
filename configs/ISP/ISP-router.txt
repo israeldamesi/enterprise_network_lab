@@ -1,0 +1,39 @@
+interface GigabitEthernet0/0
+ ip address 203.0.0.1 255.255.255.252
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/1
+ ip address 204.0.0.1 255.255.255.252
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/2
+ ip address 205.0.0.1 255.255.255.252
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/3
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+router bgp 65000
+ bgp log-neighbor-changes
+ neighbor 203.0.0.2 remote-as 65001
+ neighbor 204.0.0.2 remote-as 65002
+ neighbor 205.0.0.2 remote-as 65003
+ !
+ address-family ipv4
+  network 203.0.0.0 mask 255.255.255.252
+  network 204.0.0.0 mask 255.255.255.252
+  network 205.0.0.0 mask 255.255.255.252
+  neighbor 203.0.0.2 activate
+  neighbor 204.0.0.2 activate
+  neighbor 205.0.0.2 activate
+ exit-address-family

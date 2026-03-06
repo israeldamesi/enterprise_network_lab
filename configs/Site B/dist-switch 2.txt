@@ -1,0 +1,51 @@
+!
+!
+interface GigabitEthernet0/0
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+!
+interface GigabitEthernet0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ negotiation auto
+!
+interface GigabitEthernet0/2
+ no switchport
+ ip address 192.168.2.202 255.255.255.252
+ negotiation auto
+!
+interface GigabitEthernet0/3
+ negotiation auto
+!
+interface GigabitEthernet1/0
+ negotiation auto
+!
+interface GigabitEthernet1/1
+ negotiation auto
+!
+interface Vlan10
+ ip address 192.168.2.1 255.255.255.192
+ ip helper-address 192.168.2.133
+ standby 1 ip 192.168.2.3
+!
+interface Vlan20
+ ip address 192.168.2.65 255.255.255.192
+ ip helper-address 192.168.2.133
+ standby 1 ip 192.168.2.67
+!
+interface Vlan30
+ ip address 192.168.2.129 255.255.255.192
+ ip helper-address 192.168.2.133
+ standby 1 ip 192.168.2.131
+!
+!
+router eigrp mac
+ !
+ address-family ipv4 unicast autonomous-system 1
+  !
+  topology base
+  exit-af-topology
+  network 192.168.2.0
+ exit-address-family
+!

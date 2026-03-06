@@ -1,0 +1,41 @@
+!
+interface GigabitEthernet0/0
+ ip address 192.168.2.194 255.255.255.252
+ ip ospf 1 area 0
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/1
+ ip address 192.168.2.197 255.255.255.252
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/2
+ ip address 192.168.2.201 255.255.255.252
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/3
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+!
+router eigrp mac
+ !
+ address-family ipv4 unicast autonomous-system 1
+  !
+  topology base
+   redistribute ospf 1 metric 100000 10 255 1 1500
+  exit-af-topology
+  network 192.168.2.0
+ exit-address-family
+!
+router ospf 1
+ redistribute eigrp 1 subnets
+!

@@ -116,6 +116,8 @@ Security controls demonstrated in this lab include:
 
 ### DHCP
  -Core Router at site A - acts as DHCP server
+
+ 
  -Windows AD - DHCP server for site B
 
 ### Simulation Platform
